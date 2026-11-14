@@ -1,16 +1,17 @@
 # claude-ops-skills
 
-Two [Claude skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) that
-turn container-log checks for a self-hosted Docker media stack into a repeatable incident process:
+I got tired of digging through noisy container logs on my self-hosted media stack, so I wrote two
+[Claude skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) to do the
+first pass and keep track of what has already been tried:
 
 | Skill | What it does |
 | --- | --- |
 | [`navidrome-log-triage`](skills/navidrome-log-triage/SKILL.md) | Scans Docker logs and container state for every service in the pipeline, classifies findings as high or low priority, matches them against the incident journal, and opens one Claude Code Desktop session per finding with a pre-written brief. |
 | [`incident-journal`](skills/incident-journal/SKILL.md) | Records the outcome of an investigation in an append-only `INCIDENT-LOG.md` and keeps `PATTERNS.md` current, so the next scan recognizes a recurring problem and knows which fixes already failed. |
 
-They were written for a Navidrome / Picard / Audiobookshelf stack on Windows with PowerShell 7,
-but the process (scan, classify, check history, hand off, record) carries over to any Docker
-Compose project with a document that lists its services.
+I wrote them for a Navidrome / Picard / Audiobookshelf stack on Windows with PowerShell 7. The
+process (scan, sort, check history, hand off, record) should work for any Docker Compose project
+that has a doc listing its services, but I have only run it on mine.
 
 ## How they fit together
 
